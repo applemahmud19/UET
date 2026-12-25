@@ -659,11 +659,8 @@ html #sidePanel{max-height:calc(100vh - 322px)}
  <div class="muted" style="margin:-6px 4px 14px">শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে</div>
  <label class="costxtoggle"><input type="checkbox" id="costxOn"><span>নিজের খরচ ও অন্যের থেকে নেওয়া টাকা</span></label>
  <div class="costuni" id="costxBox" hidden>
-  <div class="costinputs">
-   <div><label for="costxSpent">নিজে মোট খরচ (৳)</label><input id="costxSpent" type="number" inputmode="decimal" min="0" placeholder="0"></div>
-   <div><label for="costxTaken">অন্যের থেকে নিয়েছি (৳)</label><input id="costxTaken" type="number" inputmode="decimal" min="0" placeholder="0"></div>
-  </div>
-  <div class="costxsum"><span id="costxLabel">নিজের থেকে গেছে</span><b id="costxNet"></b></div>
+  <label for="costxOwn" style="margin-top:0">নিজের থেকে গেছে (৳)</label><input id="costxOwn" type="number" inputmode="decimal" min="0" placeholder="0">
+  <div class="costxsum"><span id="costxLabel">অন্যের থেকে নিয়েছি</span><b id="costxNet"></b></div>
  </div>
  <div id="costBody"></div>
 </div>
@@ -904,21 +901,21 @@ function updateCostTotals(){
  box.querySelectorAll('[data-sub]').forEach(e=>e.textContent=money(sub[e.dataset.sub]||0));
  box.querySelectorAll('[data-row]').forEach(e=>{const x=exams.find(a=>a.id===e.dataset.row);e.textContent=money(x?costOf(x):0)});
  const g=$('costGrand');if(g)g.textContent=money(grand);
+ renderCostx();
 }
 /* optional own-spend / borrowed money; synced through the account's user metadata */
 const costxKey=u=>KEY+':costx:'+u;
 let costxT=null;
-function getCostx(){try{const v=JSON.parse(localStorage.getItem(costxKey(currentUser))||'null');if(v)return v}catch(e){}return{on:false,spent:0,taken:0,t:0}}
+function getCostx(){try{const v=JSON.parse(localStorage.getItem(costxKey(currentUser))||'null');if(v)return v}catch(e){}return{on:false,own:0,t:0}}
 function renderCostx(){
  const v=getCostx();$('costxOn').checked=!!v.on;$('costxBox').hidden=!v.on;
- [['costxSpent',v.spent],['costxTaken',v.taken]].forEach(([id,n])=>{if(document.activeElement!==$(id))$(id).value=n||''});
- const d=(+v.spent||0)-(+v.taken||0);
- $('costxLabel').textContent=d<0?'নেওয়া টাকা থেকে বাকি':'নিজের থেকে গেছে';$('costxNet').textContent=money(Math.abs(d));
+ if(document.activeElement!==$('costxOwn'))$('costxOwn').value=v.own||'';
+ const total=exams.filter(x=>x.applied).reduce((a,x)=>a+costOf(x),0),d=total-(+v.own||0);
+ $('costxLabel').textContent=d<0?'মোট খরচের চেয়ে বেশি লেখা':'অন্যের থেকে নিয়েছি';$('costxNet').textContent=money(Math.abs(d));
 }
 function saveCostx(){
  if(!currentUser)return;
- const n=id=>Math.max(0,parseFloat($(id).value)||0);
- localStorage.setItem(costxKey(currentUser),JSON.stringify({on:$('costxOn').checked,spent:n('costxSpent'),taken:n('costxTaken'),t:Date.now()}));
+ localStorage.setItem(costxKey(currentUser),JSON.stringify({on:$('costxOn').checked,own:Math.max(0,parseFloat($('costxOwn').value)||0),t:Date.now()}));
  renderCostx();clearTimeout(costxT);costxT=setTimeout(syncCostx,800);
 }
 async function syncCostx(){
@@ -933,7 +930,7 @@ async function syncCostx(){
  }catch(e){}
 }
 $('costxOn').addEventListener('change',saveCostx);
-['costxSpent','costxTaken'].forEach(id=>$(id).addEventListener('input',saveCostx));
+$('costxOwn').addEventListener('input',saveCostx);
 window.addEventListener('online',()=>syncCostx());
 function renderCost(){
  renderCostx();
@@ -1585,7 +1582,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUs
   'পাসওয়ার্ড দেখাও':'Show password','পাসওয়ার্ড লুকাও':'Hide password','ফিল্টার':'Filter','আগের মাস':'Previous month','পরের মাস':'Next month',
   'Language / ভাষা':'Language',
   'সব রিমাইন্ডার':'All reminders','আবেদন শুরু হবে':'Applications starting','আমার রিমাইন্ডার':'My reminders','এই ফিল্টারে কোনো রিমাইন্ডার নেই।':'No reminders for this filter.',
-  'Cost Calculator':'Cost Calculator','নিজের খরচ ও অন্যের থেকে নেওয়া টাকা':'My spending and money from others','নিজে মোট খরচ (৳)':'My total spending (৳)','অন্যের থেকে নিয়েছি (৳)':'Taken from others (৳)','নিজের থেকে গেছে':'Paid from my own money','নেওয়া টাকা থেকে বাকি':'Left from money taken','আবেদন ও পরীক্ষার খরচের হিসাব':'Application & exam expenses','সব বিশ্ববিদ্যালয়ে মোট খরচ':'Total across all universities','আবেদন ফি (৳)':'Application fee (৳)','অতিরিক্ত খরচ (৳)':'Extra cost (৳)','আবেদন করা কোনো পরীক্ষা নেই। কোনো পরীক্ষায় "আবেদন করেছি" চিহ্নিত করলে এখানে খরচের হিসাব আসবে।':'No applied exams yet. Mark an exam as "Applied" and its costs will appear here.','← পেছনে':'← Back','শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে':'Showing costs only for exams you have applied to','🇧🇩 বাংলা':'🇧🇩 Bengali','নতুন যোগ করো':'Add new','তারিখ অপেক্ষমাণ':'Date pending','লক্ষ্য':'Goal','শুরু':'Start','শু':'Sun',
+  'Cost Calculator':'Cost Calculator','নিজের খরচ ও অন্যের থেকে নেওয়া টাকা':'My spending and money from others','নিজের থেকে গেছে (৳)':'Paid from my own money (৳)','অন্যের থেকে নিয়েছি':'Taken from others','মোট খরচের চেয়ে বেশি লেখা':'Entered more than total cost','আবেদন ও পরীক্ষার খরচের হিসাব':'Application & exam expenses','সব বিশ্ববিদ্যালয়ে মোট খরচ':'Total across all universities','আবেদন ফি (৳)':'Application fee (৳)','অতিরিক্ত খরচ (৳)':'Extra cost (৳)','আবেদন করা কোনো পরীক্ষা নেই। কোনো পরীক্ষায় "আবেদন করেছি" চিহ্নিত করলে এখানে খরচের হিসাব আসবে।':'No applied exams yet. Mark an exam as "Applied" and its costs will appear here.','← পেছনে':'← Back','শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে':'Showing costs only for exams you have applied to','🇧🇩 বাংলা':'🇧🇩 Bengali','নতুন যোগ করো':'Add new','তারিখ অপেক্ষমাণ':'Date pending','লক্ষ্য':'Goal','শুরু':'Start','শু':'Sun',
   'এই ফিল্টারে দেখানোর মতো কোনো তারিখ যোগ করা নেই।':'No dates available for this filter.',
   'এখনো কেউ কোনো পরীক্ষা যোগ করেনি।':'No one has added an exam yet.','এখনো কোনো পরীক্ষা নেই। নিচের ডানের + বাটন চেপে প্রথম পরীক্ষা যোগ করো।':'No exams yet. Tap the + button at the bottom right to add your first exam.',
   'ভর্তি পরীক্ষা':'Admission test','আবেদনের শেষ দিন':'Application deadline','বিশ্ববিদ্যালয়ের নাম দাও':'Enter a university name',
