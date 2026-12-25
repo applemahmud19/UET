@@ -229,35 +229,13 @@ html[data-theme=light] .authtabs button.on{background:#fff;color:var(--text);box
 html[data-theme=light] .offbar{background:#fff3d6;color:#7a4a00}
 [data-v=account] .btnrow .btn{white-space:nowrap;padding-left:12px;padding-right:12px}
 
-/* ===== Splash / logo animation ===== */
-html.splash-on,html.splash-on body{overflow:hidden}
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:0;background:radial-gradient(ellipse at 50% 38%,#1b3151 0,#0b1220 62%);transition:opacity .55s ease,visibility .55s ease,transform .55s ease;animation:splashFailsafe .5s 4s forwards}
-#splash.out{opacity:0;visibility:hidden;transform:scale(1.04)}
-@keyframes splashFailsafe{to{opacity:0;visibility:hidden}}
-.sp-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
-.sp-logo{position:relative;width:128px;height:128px;animation:spPop .8s cubic-bezier(.2,.9,.3,1.25) both}
-.sp-logo::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,#5b9cff55 0,#65dfd022 45%,transparent 70%);animation:spGlow 2.4s ease-in-out infinite}
-.sp-logo svg{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 10px 28px #5b9cff55)}
-.sp-ring{stroke-dasharray:189;stroke-dashoffset:189;animation:spDraw 1s .35s ease-out forwards}
-.sp-min{transform-origin:60px 60px;animation:spSpin 1.3s .5s cubic-bezier(.5,0,.2,1) both}
-.sp-hr{transform-origin:60px 60px;animation:spSpin2 1.3s .5s cubic-bezier(.5,0,.2,1) both}
-.sp-dot{transform-origin:60px 60px;animation:spDot .5s .45s ease-out both}
-.sp-title{margin-top:30px;font-size:26px;font-weight:800;letter-spacing:.5px;color:#eef4ff;animation:spUp .7s .75s ease-out both}
-.sp-sub{margin-top:6px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#62dfd0;animation:spUp .7s .95s ease-out both}
-.sp-bar{margin-top:30px;width:150px;height:3px;border-radius:3px;background:#ffffff1c;overflow:hidden;animation:spUp .5s 1s ease-out both}
-.sp-bar i{display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,#5b9cff,#65dfd0);transform:translateX(-100%);animation:spBar 1.1s 1s ease-in-out forwards}
+/* ===== Login logo animation ===== */
 @keyframes spPop{0%{opacity:0;transform:scale(.4) rotate(-14deg)}100%{opacity:1;transform:none}}
-@keyframes spGlow{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes spDraw{to{stroke-dashoffset:0}}
-@keyframes spSpin{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
-@keyframes spSpin2{from{transform:rotate(-120deg)}to{transform:rotate(0)}}
-@keyframes spDot{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes spBar{to{transform:translateX(0)}}
 .authcard .logo.svgl{background:none;width:72px;height:72px;border-radius:0;font-size:0;margin:0 auto 14px;animation:spPop .8s .1s cubic-bezier(.2,.9,.3,1.25) both}
 .authcard .logo.svgl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 16px #5b9cff44)}
 .authcard{animation:spUp .6s .1s ease-out both}
-@media (prefers-reduced-motion:reduce){#splash *,#splash{animation-duration:.01s!important;animation-delay:0s!important}.authcard,.authcard .logo.svgl{animation:none}}
+@media (prefers-reduced-motion:reduce){.authcard,.authcard .logo.svgl{animation:none}}
 .pwwrap input{padding-right:52px}
 .pwwrap .eye,html[data-theme=light] .pwwrap .eye{display:grid;place-items:center;width:38px;height:34px;padding:0;right:7px;border-radius:10px;line-height:0}
 .pwwrap .eye svg{display:block}
@@ -499,6 +477,10 @@ html[data-theme=light] .trail.seg0.c-hot{stroke:#e5484d;filter:drop-shadow(0 0 2
 html[data-theme=light] .glow.seg0.c-hot{stroke:#e5484d}
 @media(prefers-reduced-motion:reduce){.glow{animation:none}}
 /* ===== Cost Calculator ===== */
+.costxtoggle{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;background:var(--panel2);border-radius:16px;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
+.costxtoggle input{width:20px;height:20px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--blue)}
+.costxsum{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-weight:700}
+.costxsum b{color:var(--cyan);white-space:nowrap}
 .costgrand{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:20px;padding:16px 18px;font-weight:700;margin-bottom:12px}
 .costgrand b{font-size:20px;font-weight:800;white-space:nowrap}
 .costuni{background:var(--panel2);border-radius:20px;padding:14px;margin-bottom:10px}
@@ -591,8 +573,6 @@ html #sidePanel{max-height:calc(100vh - 322px)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9cff"/><stop offset="1" stop-color="#65dfd0"/></linearGradient></defs></svg>
-<div id="splash" role="presentation"><div class="sp-inner"><div class="sp-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="32" fill="url(#lgGrad)"/><circle cx="60" cy="60" r="31" fill="#0f1a2c"/><circle class="sp-ring" cx="60" cy="60" r="30" fill="none" stroke="#eafffb" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 60 60)"/><g class="sp-min"><line x1="60" y1="60" x2="60" y2="38" stroke="#62dfd0" stroke-width="5" stroke-linecap="round"/></g><g class="sp-hr"><line x1="60" y1="60" x2="75" y2="69" stroke="#62dfd0" stroke-width="5" stroke-linecap="round"/></g><circle class="sp-dot" cx="60" cy="60" r="7" fill="#62dfd0"/></svg></div><div class="sp-title">Admission Roadmap</div><div class="sp-sub">University Exam Tracker</div><div class="sp-bar"><i></i></div></div></div>
-<script>document.documentElement.classList.add("splash-on")</script>
 <div class="authbox" id="auth" hidden>
  <form class="authcard" id="authForm" autocomplete="on">
   <div class="logo svgl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="32" fill="url(#lgGrad)"/><circle cx="60" cy="60" r="31" fill="#0f1a2c"/><circle class="" cx="60" cy="60" r="30" fill="none" stroke="#eafffb" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round" transform="rotate(-90 60 60)"/><g class=""><line x1="60" y1="60" x2="60" y2="38" stroke="#62dfd0" stroke-width="5" stroke-linecap="round"/></g><g class=""><line x1="60" y1="60" x2="75" y2="69" stroke="#62dfd0" stroke-width="5" stroke-linecap="round"/></g><circle class="" cx="60" cy="60" r="7" fill="#62dfd0"/></svg></div>
@@ -677,6 +657,14 @@ html #sidePanel{max-height:calc(100vh - 322px)}
 <div class="panel costpage" data-v="cost" hidden>
  <div class="sectionhead"><h3>Cost Calculator</h3><button class="btn secondary" type="button" id="costBack" style="padding:6px 12px;font-size:12px">← পেছনে</button></div>
  <div class="muted" style="margin:-6px 4px 14px">শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে</div>
+ <label class="costxtoggle"><input type="checkbox" id="costxOn"><span>নিজের খরচ ও অন্যের থেকে নেওয়া টাকা</span></label>
+ <div class="costuni" id="costxBox" hidden>
+  <div class="costinputs">
+   <div><label for="costxSpent">নিজে মোট খরচ (৳)</label><input id="costxSpent" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+   <div><label for="costxTaken">অন্যের থেকে নিয়েছি (৳)</label><input id="costxTaken" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+  </div>
+  <div class="costxsum"><span id="costxLabel">নিজের থেকে গেছে</span><b id="costxNet"></b></div>
+ </div>
  <div id="costBody"></div>
 </div>
 <div class="panel accfoot" data-v="account" hidden>
@@ -917,7 +905,38 @@ function updateCostTotals(){
  box.querySelectorAll('[data-row]').forEach(e=>{const x=exams.find(a=>a.id===e.dataset.row);e.textContent=money(x?costOf(x):0)});
  const g=$('costGrand');if(g)g.textContent=money(grand);
 }
+/* optional own-spend / borrowed money; synced through the account's user metadata */
+const costxKey=u=>KEY+':costx:'+u;
+let costxT=null;
+function getCostx(){try{const v=JSON.parse(localStorage.getItem(costxKey(currentUser))||'null');if(v)return v}catch(e){}return{on:false,spent:0,taken:0,t:0}}
+function renderCostx(){
+ const v=getCostx();$('costxOn').checked=!!v.on;$('costxBox').hidden=!v.on;
+ [['costxSpent',v.spent],['costxTaken',v.taken]].forEach(([id,n])=>{if(document.activeElement!==$(id))$(id).value=n||''});
+ const d=(+v.spent||0)-(+v.taken||0);
+ $('costxLabel').textContent=d<0?'নেওয়া টাকা থেকে বাকি':'নিজের থেকে গেছে';$('costxNet').textContent=money(Math.abs(d));
+}
+function saveCostx(){
+ if(!currentUser)return;
+ const n=id=>Math.max(0,parseFloat($(id).value)||0);
+ localStorage.setItem(costxKey(currentUser),JSON.stringify({on:$('costxOn').checked,spent:n('costxSpent'),taken:n('costxTaken'),t:Date.now()}));
+ renderCostx();clearTimeout(costxT);costxT=setTimeout(syncCostx,800);
+}
+async function syncCostx(){
+ const u=currentUser;
+ if(!CLOUD||!u||!cloud||cloud.u!==u||!navigator.onLine)return;
+ try{
+  const t=await token(),me=await sb('/auth/v1/user',{token:t});
+  if(u!==currentUser)return;
+  const r=me&&me.user_metadata&&me.user_metadata.costx,v=getCostx();
+  if(r&&r.t>v.t){localStorage.setItem(costxKey(u),JSON.stringify(r));renderCostx()}
+  else if(v.t>(r?r.t:0))await sb('/auth/v1/user',{method:'PUT',token:t,body:{data:{costx:v}}});
+ }catch(e){}
+}
+$('costxOn').addEventListener('change',saveCostx);
+['costxSpent','costxTaken'].forEach(id=>$(id).addEventListener('input',saveCostx));
+window.addEventListener('online',()=>syncCostx());
 function renderCost(){
+ renderCostx();
  const box=$('costBody');if(!box)return;
  const ae=document.activeElement;
  if(ae&&ae.tagName==='INPUT'&&box.contains(ae)){updateCostTotals();return}
@@ -956,7 +975,7 @@ $('costBody').addEventListener('input',e=>{
  try{localStorage.setItem(userKey(currentUser),JSON.stringify(exams))}catch(err){}
  markDirty();updateCostTotals();
 });
-$('costOpen').onclick=()=>showView('cost');
+$('costOpen').onclick=()=>{showView('cost');renderCostx();syncCostx()};
 $('costBack').onclick=()=>showView('account');
 
 const exKey=x=>[x.uni,x.unit||'',x.group||''].map(v=>String(v).trim().toLowerCase()).join('|');
@@ -1419,7 +1438,7 @@ $('pwForm').addEventListener('submit',async e=>{
 $('delAccBtn').onclick=async()=>{if(!confirm('অ্যাকাউন্ট ও এর সব ডেটা চিরতরে মুছে যাবে। নিশ্চিত?'))return;
  const u=currentUser;
  if(CLOUD){try{const t=await token();if(!t)throw new Error('login');await sb('/rest/v1/rpc/delete_my_account',{method:'POST',token:t,body:{}})}catch(ex){alert((ex.name==='TypeError'||!navigator.onLine)?'অ্যাকাউন্ট মুছতে ইন্টারনেট লাগবে।':'অ্যাকাউন্ট মোছা যায়নি। লগআউট করে আবার লগইন করে চেষ্টা করো।');return}}
- const users=getUsers();delete users[u];localStorage.setItem(USERS_KEY,JSON.stringify(users));localStorage.removeItem(userKey(u));localStorage.removeItem(remKey(u));localStorage.removeItem(dirtyKey(u));localStorage.removeItem(SESSION_KEY);setCloud(null);showAuth()};
+ const users=getUsers();delete users[u];localStorage.setItem(USERS_KEY,JSON.stringify(users));localStorage.removeItem(userKey(u));localStorage.removeItem(remKey(u));localStorage.removeItem(dirtyKey(u));localStorage.removeItem(costxKey(u));localStorage.removeItem(SESSION_KEY);setCloud(null);showAuth()};
 $('logoutBtn').onclick=async()=>{try{await pushNow()}catch(e){}localStorage.removeItem(SESSION_KEY);setCloud(null);showAuth()};
 /* ---------- Cloud sync (Supabase) ---------- */
 const CC=window.CLOUD_CONFIG||{},CLOUD=!!(CC.url&&CC.anonKey);
@@ -1525,13 +1544,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUs
  const s=localStorage.getItem(SESSION_KEY);
  if(s&&getUsers()[s]&&(!CLOUD||(cloud&&cloud.u===s)))enterApp(s);else showAuth();
 })();
-(function splashHide(){
- const sp=document.getElementById('splash');if(!sp)return;
- const MIN=2300,t0=performance.now();
- const done=()=>{sp.classList.add('out');document.documentElement.classList.remove('splash-on');setTimeout(()=>sp.remove(),700)};
- const go=()=>setTimeout(done,Math.max(0,MIN-(performance.now()-t0)));
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);else go();
-})();
 </script>
 <script>
 /* ===================== Bengali / English interface =====================
@@ -1573,7 +1585,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUs
   'পাসওয়ার্ড দেখাও':'Show password','পাসওয়ার্ড লুকাও':'Hide password','ফিল্টার':'Filter','আগের মাস':'Previous month','পরের মাস':'Next month',
   'Language / ভাষা':'Language',
   'সব রিমাইন্ডার':'All reminders','আবেদন শুরু হবে':'Applications starting','আমার রিমাইন্ডার':'My reminders','এই ফিল্টারে কোনো রিমাইন্ডার নেই।':'No reminders for this filter.',
-  'Cost Calculator':'Cost Calculator','আবেদন ও পরীক্ষার খরচের হিসাব':'Application & exam expenses','সব বিশ্ববিদ্যালয়ে মোট খরচ':'Total across all universities','আবেদন ফি (৳)':'Application fee (৳)','অতিরিক্ত খরচ (৳)':'Extra cost (৳)','আবেদন করা কোনো পরীক্ষা নেই। কোনো পরীক্ষায় "আবেদন করেছি" চিহ্নিত করলে এখানে খরচের হিসাব আসবে।':'No applied exams yet. Mark an exam as "Applied" and its costs will appear here.','← পেছনে':'← Back','শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে':'Showing costs only for exams you have applied to','🇧🇩 বাংলা':'🇧🇩 Bengali','নতুন যোগ করো':'Add new','তারিখ অপেক্ষমাণ':'Date pending','লক্ষ্য':'Goal','শুরু':'Start','শু':'Sun',
+  'Cost Calculator':'Cost Calculator','নিজের খরচ ও অন্যের থেকে নেওয়া টাকা':'My spending and money from others','নিজে মোট খরচ (৳)':'My total spending (৳)','অন্যের থেকে নিয়েছি (৳)':'Taken from others (৳)','নিজের থেকে গেছে':'Paid from my own money','নেওয়া টাকা থেকে বাকি':'Left from money taken','আবেদন ও পরীক্ষার খরচের হিসাব':'Application & exam expenses','সব বিশ্ববিদ্যালয়ে মোট খরচ':'Total across all universities','আবেদন ফি (৳)':'Application fee (৳)','অতিরিক্ত খরচ (৳)':'Extra cost (৳)','আবেদন করা কোনো পরীক্ষা নেই। কোনো পরীক্ষায় "আবেদন করেছি" চিহ্নিত করলে এখানে খরচের হিসাব আসবে।':'No applied exams yet. Mark an exam as "Applied" and its costs will appear here.','← পেছনে':'← Back','শুধু যেসব পরীক্ষায় আবেদন করেছ সেগুলোর খরচ দেখাচ্ছে':'Showing costs only for exams you have applied to','🇧🇩 বাংলা':'🇧🇩 Bengali','নতুন যোগ করো':'Add new','তারিখ অপেক্ষমাণ':'Date pending','লক্ষ্য':'Goal','শুরু':'Start','শু':'Sun',
   'এই ফিল্টারে দেখানোর মতো কোনো তারিখ যোগ করা নেই।':'No dates available for this filter.',
   'এখনো কেউ কোনো পরীক্ষা যোগ করেনি।':'No one has added an exam yet.','এখনো কোনো পরীক্ষা নেই। নিচের ডানের + বাটন চেপে প্রথম পরীক্ষা যোগ করো।':'No exams yet. Tap the + button at the bottom right to add your first exam.',
   'ভর্তি পরীক্ষা':'Admission test','আবেদনের শেষ দিন':'Application deadline','বিশ্ববিদ্যালয়ের নাম দাও':'Enter a university name',
